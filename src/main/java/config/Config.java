@@ -9,7 +9,7 @@ import java.util.Properties;
 public class Config {
     private static final Logger logger = LoggerFactory.getLogger(Config.class.getName());
     // Valores por defecto
-    private static String databaseUrl = "jdbc:mysql:alumnado.db";
+    private static String databaseUrl = "jdbc:mysql:dbfines";
     private static boolean databaseInitTables = true;
     private static boolean databaseInitData = true;
     private static String storageData = "data";

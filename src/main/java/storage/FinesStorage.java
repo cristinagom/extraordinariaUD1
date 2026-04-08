@@ -1,6 +1,6 @@
-package dev.cristinagom.storage;
+package storage;
 
-import dev.cristinagom.model.Producto;
+import model.Fine;
 
 import java.io.File;
 import java.util.List;
@@ -8,19 +8,13 @@ import java.util.List;
 /**
  * Interfaz para el almacenamiento de productos
  */
-public interface ProductosStorage {
+public interface FinesStorage {
     
     /**
-     * Lee productos desde un archivo
-     * @param file El archivo a leer
-     * @return Lista de productos
+     * Read fines from a file
+     * @param file File to read from
+     * @return List of fines
      */
-    List<Producto> readFromFile(File file);
-    
-    /**
-     * Escribe productos a un archivo
-     * @param file El archivo donde escribir
-     * @param productos Lista de productos a escribir
-     */
-    void writeToFile(File file, List<Producto> productos);
+    List<Fine> readFromFile(File file);
+
 }

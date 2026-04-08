@@ -1,72 +1,52 @@
-package dev.cristinagom.service;
+package service;
 
-import dev.cristinagom.model.Producto;
+import model.Fine;
 
 import java.util.List;
 
 /**
- * Interfaz del servicio de productos
+ * Interfaz del servicio de multas
  */
-public interface ProductoService {
+public interface FinesService {
     
     /**
-     * Lee productos desde un archivo
-     * @param filePath Ruta del archivo
-     * @return Lista de productos
+     * Read fines from a file
+     * @param filePath Path to the file
+     * @return List of fines
      */
-    List<Producto> readFromFile(String filePath);
-    
+    List<Fine> readFromFile(String filePath);
+
     /**
-     * Escribe productos a un archivo
-     * @param filePath Ruta del archivo
-     * @param productos Lista de productos
-     */
-    void writeToFile(String filePath, List<Producto> productos);
-    
-    /**
-     * Importa productos desde un archivo y los almacena en el repositorio
-     * @param filePath Ruta del archivo
+     * Import fines from a file and save them inside the repository
+     * @param filePath Path to the file
      */
     void importFromFile(String filePath);
+
+    /**
+     * Find all the fines
+     * @return List of fines
+     */
+    List<Fine> findAll();
+
+    /**
+     * Save a fine
+     * @param item Fine to save
+     * @return Saved fine
+     */
+    Fine save(Fine item);
     
     /**
-     * Exporta productos del repositorio a un archivo
-     * @param filePath Ruta del archivo
+     * Update a fine
+     * @param id Fine identifier
+     * @param item  Fine with updated data
+     * @return Updated fine
      */
-    void exportToFile(String filePath);
+    //Fine update(int id, Fine item);
     
     /**
-     * Obtiene todos los productos
-     * @return Lista de productos
+     * Delete a fine
+     * @param item Fine to delete
+     * @return If delete was ok or not
      */
-    List<Producto> getAll();
-    
-    /**
-     * Obtiene un producto por su id
-     * @param id Identificador del producto
-     * @return Producto
-     */
-    Producto getById(int id);
-    
-    /**
-     * Guarda un producto
-     * @param producto Producto a guardar
-     * @return Producto guardado
-     */
-    Producto save(Producto producto);
-    
-    /**
-     * Actualiza un producto
-     * @param id Identificador del producto
-     * @param producto Producto con los datos actualizados
-     * @return Producto actualizado
-     */
-    Producto update(int id, Producto producto);
-    
-    /**
-     * Elimina un producto
-     * @param id Identificador del producto
-     * @return Producto eliminado
-     */
-    Producto delete(int id);
+    boolean delete(Fine item);
 }
